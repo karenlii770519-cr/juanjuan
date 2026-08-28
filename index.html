@@ -89,6 +89,7 @@ body{
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
   cursor:none;
+  -webkit-tap-highlight-color:transparent;
 }
 @media (pointer:coarse){ body{cursor:auto} }
 
@@ -126,6 +127,7 @@ a{color:inherit}
 #cursor::after{content:"";position:absolute;top:3px;left:5px;width:6px;height:5px;border-radius:50%;background:rgba(255,255,255,.7)}
 #cursor.big{scale:1.9;background:var(--yolk)}
 @media (pointer:coarse){ #cursor{display:none} }
+@media (pointer:coarse){ .cupcard,.dl,.minibtn,#mascot,#playmoja,.dpearl,nav.links a,.cta,.themebtn{cursor:pointer} }
 
 /* ---------- layout scaffold ---------- */
 .wrap{max-width:1120px;margin:0 auto;padding:0 26px;position:relative;z-index:1}
@@ -268,7 +270,7 @@ nav.links a:hover::after{opacity:.65;transform:scaleX(1) rotate(-1deg)}
 .cupcard:nth-child(even){transform:rotate(1.4deg)}
 .cupcard:nth-child(odd){transform:rotate(-1.4deg)}
 .cupcard:hover{z-index:5}
-.cupcard:hover .cupsvg{animation:squish .55s ease}
+.cupcard:hover .cupsvg,.cupcard.boing .cupsvg{animation:squish .55s ease}
 @keyframes squish{
   0%{transform:scale(1,1)}
   30%{transform:scale(1.12,.86) translateY(6px)}
@@ -277,7 +279,7 @@ nav.links a:hover::after{opacity:.65;transform:scaleX(1) rotate(-1deg)}
   100%{transform:scale(1,1)}
 }
 .cupsvg{width:120px;height:150px;display:block;margin:0 auto 10px;overflow:visible;transform-origin:bottom center}
-.cupcard:hover .straw{animation:wiggle .5s ease-in-out}
+.cupcard:hover .straw,.cupcard.boing .straw{animation:wiggle .5s ease-in-out}
 @keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 .straw{transform-origin:bottom center}
 .cupcard h3{font-size:1.32rem;margin-bottom:4px}
@@ -292,7 +294,7 @@ nav.links a:hover::after{opacity:.65;transform:scaleX(1) rotate(-1deg)}
   border-radius:26px;background:
     repeating-linear-gradient(114deg, transparent 0 22px, color-mix(in srgb,var(--coral) 8%, transparent) 22px 44px),
     var(--paper-2);
-  overflow:hidden;box-shadow:inset 0 -18px 30px var(--shadow);touch-action:none;
+  overflow:hidden;box-shadow:inset 0 -18px 30px var(--shadow);touch-action:pan-y;
 }
 .pit .hint{position:absolute;top:16px;left:20px;right:20px;font-family:"Noto Sans TC",sans-serif;font-weight:500;color:var(--ink-soft);pointer-events:none;font-size:.95rem}
 .pit .btnrow{position:absolute;top:12px;right:14px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;z-index:20}
@@ -617,6 +619,8 @@ footer .made{margin-top:22px;font-size:.85rem;color:var(--ink-soft)}
 .float-b{animation:fb 3.6s ease-in-out infinite;transform-origin:center}
 @keyframes fa{50%{transform:translateY(-8px) rotate(-6deg)}}
 @keyframes fb{50%{transform:translateY(6px) rotate(10deg)}}
+#mascot.giggle,#playmoja.giggle{animation:boing .5s ease}
+@keyframes boing{0%{transform:scale(1,1)}30%{transform:scale(1.06,.93)}62%{transform:scale(.96,1.05)}100%{transform:scale(1,1)}}
 #mascot.giggle #hairG{animation:hairShake .5s ease}
 @keyframes hairShake{25%{transform:rotate(-5deg) scale(1.03)}75%{transform:rotate(5deg) scale(1.03)}}
 #mascot.giggle #mouth{animation:mouthLaugh .5s ease}
@@ -765,6 +769,10 @@ footer .made{margin-top:22px;font-size:.85rem;color:var(--ink-soft)}
       + cupSVG(d.c,d.pearl)
       + '<h3>'+d.n+'</h3><div class="price">'+d.p+'</div>'
       + '<p class="note">'+d.note+'</p>';
+    card.addEventListener("click",function(){
+      card.classList.remove("boing"); void card.offsetWidth; card.classList.add("boing");
+      setTimeout(function(){card.classList.remove("boing");},650);
+    });
     mg.appendChild(card);
   });
 
